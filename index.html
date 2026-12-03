@@ -285,10 +285,11 @@ p{color:var(--text-2)}
 .acceso-lnk:hover .arw{transform:translateX(4px)}
 .apoyo{position:relative;margin-top:120px;padding:40px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .apoyo .mono{color:var(--text-3)}
-.apoyo-l{display:flex;align-items:center;gap:72px}
-.apoyo img{width:auto;filter:brightness(0) invert(1);opacity:.78;transition:opacity .3s}
+.apoyo-l{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:36px 72px}
+.apoyo img{width:auto;filter:brightness(0) invert(1);opacity:.9;transition:opacity .3s}
 .apoyo img:hover{opacity:1}
-.l-udd{height:26px}.l-chr{height:52px}
+.l-udd{height:38px}.l-chr{height:74px}.l-nv{height:96px}
+@media(max-width:1240px){.apoyo{flex-direction:column;align-items:flex-start;gap:28px}.apoyo-l{justify-content:flex-start}}
 .foot{position:relative;border-top:1px solid var(--line);padding:48px 0 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;font-size:14px}
 .foot img{height:32px;filter:brightness(0) invert(1);opacity:.9}
 .foot p{margin-top:14px;font-size:13px;max-width:300px;color:var(--text-3)}
@@ -352,7 +353,7 @@ p{color:var(--text-2)}
   .creds{grid-template-columns:1fr}
   .cta{padding-top:104px}
   .apoyo{margin-top:80px;flex-direction:column;align-items:flex-start;gap:22px}
-  .apoyo-l{gap:24px;flex-wrap:wrap}.l-udd{height:17px}.l-chr{height:33px}
+  .apoyo-l{gap:28px 32px;justify-content:flex-start}.l-udd{height:26px}.l-chr{height:50px}.l-nv{height:66px}
   .legal{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
@@ -634,7 +635,7 @@ p{color:var(--text-2)}
     </div>
     <div class="apoyo reveal">
       <span class="mono">Con el apoyo de</span>
-      <div class="apoyo-l"><img src="logo-udd-ventures.png" alt="UDD Ventures" class="l-udd"><img src="logo-chrysalis-pucv.png" alt="Chrysalis · Incubadora de negocios PUCV" class="l-chr"></div>
+      <div class="apoyo-l"><img src="logo-udd-ventures.png" alt="UDD Ventures" class="l-udd"><img src="logo-chrysalis-pucv.png" alt="Chrysalis · Incubadora de negocios PUCV" class="l-chr"><img src="logo-nvidia-inception.svg" alt="NVIDIA Inception Program" class="l-nv"></div>
     </div>
     <div class="foot">
       <div><img src="bettermin-logo.png" alt="BetterMin"><p>Biotecnología e Inteligencia Operacional para la Minería.</p></div>
