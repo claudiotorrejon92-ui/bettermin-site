@@ -154,7 +154,10 @@
 
 <script>
   // La API vive en el Workflow (server-side escribe el Lead con origen 4dei).
+  // workflow.bettermin.com aún no resuelve (DNS en Vercel): si falla por red,
+  // se reintenta en el alias de Vercel, que ya responde CORS para bettermin.com.
   var API = 'https://workflow.bettermin.com/api/leads/stand';
+  var API_RESPALDO = 'https://bettermin-workflow.vercel.app/api/leads/stand';
   var inicio = Date.now();
   document.getElementById('anio').textContent = new Date().getFullYear();
 
@@ -180,10 +183,13 @@
       msDesdeCarga: Date.now() - inicio
     };
 
-    fetch(API, {
+    var opciones = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(cuerpo)
+    };
+    fetch(API, opciones).catch(function () {
+      return fetch(API_RESPALDO, opciones);
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok || d.ok === false) throw new Error(d.error || 'No pudimos enviar el formulario.');
